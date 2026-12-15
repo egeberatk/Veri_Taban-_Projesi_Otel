@@ -1,46 +1,45 @@
 package com.otel.backend.controller;
 
-import org.springframework.web.bind.annotation.GetMapping;
-import org.springframework.web.bind.annotation.RestController;
-import org.springframework.web.bind.annotation.PathVariable;
-
+import com.otel.backend.service.OdaService;
+import org.springframework.web.bind.annotation.*;
+import org.springframework.http.HttpStatus;
+import jakarta.validation.Valid;
 import java.util.List;
-import java.util.ArrayList;
-
-import com.otel.backend.model.Oda;
 
 @RestController
+@RequestMapping("/api/odalar")
 public class OdaController {
+    private final OdaService service;
 
-    private final List<Oda> odalar = new ArrayList<>();
-
-    public OdaController() {
-        Oda o1 = new Oda(1, "101", "Cift Kisilik", 1500.0, true);
-        Oda o2 = new Oda(2, "102", "Tek Kisilik", 1000.0, false);
-        Oda o3 = new Oda(3, "103", "Suit", 3000.0, true);
-
-        odalar.add(o1);
-        odalar.add(o2);
-        odalar.add(o3);
+    public OdaController(OdaService service) {
+        this.service = service;
     }
 
-    @GetMapping("/api/oda")
-    public Oda oda() {
-        return odalar.get(0);
+    @GetMapping
+    public List<OdaService.Cevap> tumunuGetir() {
+        return service.tumunuGetir();
     }
 
-    @GetMapping("/api/odalar")
-    public List<Oda> odalariGetir() {
-        return odalar;
+    @GetMapping("/{id}")
+    public OdaService.Cevap idIleGetir(@PathVariable Integer id) {
+        return service.idIleGetir(id);
     }
 
-    @GetMapping("/api/odalar/{id}")
-    public Oda odaGetir(@PathVariable int id) {
-        for (Oda o : odalar) {
-            if (o.getOdaId() == id) {
-                return o;
-            }
-        }
-        return null;
+    @PostMapping
+    @ResponseStatus(HttpStatus.CREATED)
+    public OdaService.Cevap ekle(@Valid @RequestBody OdaService.Istek istek) {
+        return service.ekle(istek);
+    }
+
+    @PutMapping("/{id}")
+    public OdaService.Cevap guncelle(@PathVariable Integer id,
+            @Valid @RequestBody OdaService.Istek istek) {
+        return service.guncelle(id, istek);
+    }
+
+    @DeleteMapping("/{id}")
+    @ResponseStatus(HttpStatus.NO_CONTENT)
+    public void sil(@PathVariable Integer id) {
+        service.sil(id);
     }
 }
