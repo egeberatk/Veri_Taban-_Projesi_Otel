@@ -1,0 +1,55 @@
+<!doctype html>
+<html lang="tr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>Otel | Misafir Paneli</title>
+    <link rel="stylesheet" href="/css/style.css">
+    <script defer src="/js/ortak.js"></script>
+    <script defer src="/js/misafir.js"></script>
+</head>
+<body>
+<header class="topbar">
+    <a class="brand" href="/misafir.html"><span class="brand-mark">O</span><span>Otel<small>Misafir paneli</small></span></a>
+    <div class="account"><div class="account-info"><strong id="hesap-email"></strong><small id="hesap-rol"></small></div><button id="cikis" class="secondary">Çıkış</button></div>
+</header>
+<main class="container">
+    <section class="hero">
+        <div><h1>Bir sonraki konaklamanızı planlayın.</h1><p>Tarihlerinizi seçin, uygun odaları ve toplam fiyatı görüntüleyin.</p></div>
+    </section>
+    <div id="bildirim" class="notice" role="status" hidden></div>
+    <nav class="tabs" aria-label="Misafir işlemleri">
+        <button data-bolum="arama" class="active">Oda ara</button>
+        <button data-bolum="rezervasyonlar">Rezervasyonlarım</button>
+        <button data-bolum="gecmis">Geçmiş konaklamalarım</button>
+        <button data-bolum="hizmetler">Ek hizmetler</button>
+    </nav>
+    <section id="arama-bolum">
+        <div class="card">
+            <form id="arama-form" class="search-form">
+                <label>Giriş tarihi<input name="giris" id="giris-tarih" type="date" required></label>
+                <label>Çıkış tarihi<input name="cikis" id="cikis-tarih" type="date" required></label>
+                <label>Oda tipi<select name="odaTipiId" id="oda-tipleri"><option value="">Tüm oda tipleri</option></select></label>
+                <button type="submit">Müsait oda ara</button>
+            </form>
+        </div>
+        <div class="section-head"><h2 id="arama-baslik">Müsait odalar</h2><span id="arama-tarih" class="muted small-text"></span></div>
+        <div id="oda-sonuclari"></div>
+    </section>
+    <section id="rezervasyonlar-bolum" hidden>
+        <div class="card"><div class="section-head"><h2>Rezervasyonlarım</h2><button id="rez-yenile" class="secondary small">Yenile</button></div><div id="rezervasyon-listesi"></div></div>
+    </section>
+    <section id="gecmis-bolum" hidden>
+        <div class="card">
+            <div class="section-head"><h2>Geçmiş konaklamalarım</h2><button id="gecmis-yenile" class="secondary small">Yenile</button></div>
+            <div id="gecmis-listesi"></div>
+        </div>
+    </section>
+    <section id="hizmetler-bolum" hidden>
+        <div class="section-head"><div><h2>Otelin ek hizmetleri</h2><p class="muted">Konaklamanız sırasında resepsiyondan talep edebilirsiniz.</p></div></div>
+        <div id="hizmet-listesi" class="room-grid"></div>
+    </section>
+</main>
+<dialog id="modal"><h2 id="modal-baslik"></h2><div id="modal-icerik"></div></dialog>
+</body>
+</html>

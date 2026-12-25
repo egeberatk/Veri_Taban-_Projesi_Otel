@@ -1,0 +1,37 @@
+<!doctype html>
+<html lang="tr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>Otel | Resepsiyon Paneli</title>
+    <link rel="stylesheet" href="/css/style.css">
+    <script defer src="/js/ortak.js"></script>
+    <script defer src="/js/resepsiyon.js"></script>
+</head>
+<body>
+<header class="topbar">
+    <a class="brand" href="/resepsiyon.html"><span class="brand-mark">O</span><span>Otel<small>Resepsiyon paneli</small></span></a>
+    <div class="account"><div class="account-info"><strong id="hesap-email"></strong><small id="hesap-rol"></small></div><button id="cikis" class="secondary">Çıkış</button></div>
+</header>
+<div class="dashboard">
+    <aside class="sidebar">
+        <nav aria-label="Resepsiyon bölümleri">
+            <span class="nav-caption">Günlük işlemler</span>
+            <button data-bolum="genel" class="active">Genel görünüm</button>
+            <button data-bolum="rezervasyonlar">Rezervasyonlar</button>
+            <button data-bolum="konaklamalar">Konaklamalar</button>
+            <button data-bolum="misafirler">Misafirler</button>
+            <button data-bolum="temizlik">Temizlik</button>
+            <button data-bolum="odemeler">Ödemeler ve hizmetler</button>
+            <a id="yonetici-link" href="/yonetici.html" hidden>Yönetici paneli →</a>
+        </nav>
+    </aside>
+    <main class="workspace">
+        <div class="page-heading"><div><h1 id="sayfa-baslik">Genel görünüm</h1><p id="sayfa-aciklama" class="muted">Bugünkü giriş ve çıkışlar ile oda durumları.</p></div></div>
+        <div id="bildirim" class="notice" role="status" hidden></div>
+        <section id="resepsiyon-icerik"></section>
+    </main>
+</div>
+<dialog id="modal"><h2 id="modal-baslik"></h2><div id="modal-icerik"></div></dialog>
+</body>
+</html>

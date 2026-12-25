@@ -1,0 +1,50 @@
+<!doctype html>
+<html lang="tr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>Otel Rezervasyon Sistemi | Giriş</title>
+    <link rel="stylesheet" href="/css/style.css">
+    <script defer src="/js/ortak.js"></script>
+    <script defer src="/js/giris.js"></script>
+</head>
+<body>
+<main class="auth-page">
+    <section class="auth-visual">
+        <div class="auth-intro">
+            <h1>Otelinize hoş geldiniz.</h1>
+            <p>Rezervasyon, konaklama ve otel işlemlerini tek bir yerden yönetin.</p>
+        </div>
+    </section>
+    <section class="auth-card">
+        <a class="brand" href="/"><span class="brand-mark">O</span><span>Otel<small>Rezervasyon ve Konaklama Sistemi</small></span></a>
+        <div id="bildirim" class="notice" role="status" hidden></div>
+        <div id="giris-alani">
+            <h2>Giriş yap</h2>
+            <p class="muted">Hesabınıza giriş yaparak devam edin.</p>
+            <form id="giris-form" class="auth-form">
+                <label>E-posta<input name="email" type="email" autocomplete="username" required placeholder="ornek@eposta.com"></label>
+                <label>Şifre<input name="sifre" type="password" autocomplete="current-password" required></label>
+                <button type="submit">Giriş yap</button>
+            </form>
+            <p class="auth-switch">Hesabınız yok mu? <button class="text-btn" id="kayit-ac" type="button">Kayıt olun</button></p>
+        </div>
+        <div id="kayit-alani" hidden>
+            <h2>Misafir hesabı oluştur</h2>
+            <p class="muted">Oda aramak ve rezervasyon yapmak için kayıt olun.</p>
+            <form id="kayit-form" class="auth-form">
+                <div class="form-grid">
+                    <label>Ad<input name="ad" autocomplete="given-name" maxlength="45" required></label>
+                    <label>Soyad<input name="soyad" autocomplete="family-name" maxlength="45" required></label>
+                    <label class="full">E-posta<input type="email" name="email" maxlength="100" autocomplete="email" required></label>
+                    <label class="full">Telefon (isteğe bağlı)<input type="tel" name="telefon" maxlength="20" autocomplete="tel"></label>
+                    <label class="full">Şifre (en az 8 karakter)<input name="sifre" type="password" minlength="8" maxlength="72" autocomplete="new-password" required></label>
+                </div>
+                <button type="submit">Hesap oluştur</button>
+            </form>
+            <p class="auth-switch">Zaten hesabınız var mı? <button class="text-btn" id="giris-ac" type="button">Giriş yapın</button></p>
+        </div>
+    </section>
+</main>
+</body>
+</html>
