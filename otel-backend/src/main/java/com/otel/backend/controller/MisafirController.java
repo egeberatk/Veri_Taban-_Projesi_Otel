@@ -24,4 +24,10 @@ public class MisafirController {
     public MisafirService.Cevap idIleGetir(@PathVariable Integer id) {
         return service.idIleGetir(id);
     }
+
+    @PostMapping
+    @ResponseStatus(HttpStatus.CREATED)
+    public MisafirService.Cevap ekle(@Valid @RequestBody MisafirService.Istek istek) {
+        return service.ekle(istek);
+    }
 }

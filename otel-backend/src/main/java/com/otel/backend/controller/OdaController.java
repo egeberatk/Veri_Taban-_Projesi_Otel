@@ -1,5 +1,8 @@
 package com.otel.backend.controller;
 
+import java.time.LocalDate;
+import org.springframework.format.annotation.DateTimeFormat;
+
 import com.otel.backend.service.OdaService;
 import org.springframework.web.bind.annotation.*;
 import org.springframework.http.HttpStatus;
@@ -41,5 +44,20 @@ public class OdaController {
     @ResponseStatus(HttpStatus.NO_CONTENT)
     public void sil(@PathVariable Integer id) {
         service.sil(id);
+    }
+
+    @GetMapping("/musait")
+    public List<OdaService.MusaitOda> musaitOdalariGetir(
+            @RequestParam @DateTimeFormat(iso = DateTimeFormat.ISO.DATE) LocalDate giris,
+            @RequestParam @DateTimeFormat(iso = DateTimeFormat.ISO.DATE) LocalDate cikis,
+            @RequestParam(required = false) Integer odaTipiId) {
+        return service.musaitOdalariGetir(giris, cikis, odaTipiId);
+    }
+
+    @GetMapping("/{id}/fiyat")
+    public OdaService.FiyatCevap fiyatGetir(@PathVariable Integer id,
+            @RequestParam @DateTimeFormat(iso = DateTimeFormat.ISO.DATE) LocalDate giris,
+            @RequestParam @DateTimeFormat(iso = DateTimeFormat.ISO.DATE) LocalDate cikis) {
+        return service.fiyatGetir(id, giris, cikis);
     }
 }

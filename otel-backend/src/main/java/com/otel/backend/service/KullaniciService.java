@@ -8,9 +8,6 @@ import org.springframework.http.HttpStatus;
 import org.springframework.web.server.ResponseStatusException;
 import jakarta.validation.constraints.*;
 import java.util.List;
-import java.time.LocalDate;
-import java.time.LocalDateTime;
-import java.math.BigDecimal;
 
 @Service
 @Transactional(readOnly = true)
@@ -46,5 +43,19 @@ public class KullaniciService {
 
     public Cevap idIleGetir(Integer id) {
         return cevap(bul(id));
+    }
+
+    public record YetkiIstek(@NotBlank @Pattern(regexp = "MISAFIR|RESEPSIYON|YONETICI") String rol,
+            @NotNull Boolean aktifMi) {}
+
+    @Transactional
+    public Cevap yetkiGuncelle(Integer id, YetkiIstek istek, String email) {
+        Kullanici e = bul(id);
+        if (e.getEmail().equals(email) && (!"YONETICI".equals(istek.rol()) || !istek.aktifMi())) {
+            throw new ResponseStatusException(HttpStatus.BAD_REQUEST, "Kendi yonetici yetkinizi kaldiramazsiniz");
+        }
+        e.setRol(istek.rol());
+        e.setAktifMi(istek.aktifMi());
+        return cevap(repository.saveAndFlush(e));
     }
 }

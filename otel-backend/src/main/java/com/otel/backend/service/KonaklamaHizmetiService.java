@@ -8,7 +8,6 @@ import org.springframework.http.HttpStatus;
 import org.springframework.web.server.ResponseStatusException;
 import jakarta.validation.constraints.*;
 import java.util.List;
-import java.time.LocalDate;
 import java.time.LocalDateTime;
 import java.math.BigDecimal;
 
@@ -17,8 +16,14 @@ import java.math.BigDecimal;
 public class KonaklamaHizmetiService {
     private final KonaklamaHizmetiRepository repository;
 
-    public KonaklamaHizmetiService(KonaklamaHizmetiRepository repository) {
+    private final KonaklamaRepository konaklamaRepository;
+    private final EkHizmetRepository ekHizmetRepository;
+
+    public KonaklamaHizmetiService(KonaklamaHizmetiRepository repository,
+            KonaklamaRepository konaklamaRepository, EkHizmetRepository ekHizmetRepository) {
         this.repository = repository;
+        this.konaklamaRepository = konaklamaRepository;
+        this.ekHizmetRepository = ekHizmetRepository;
     }
 
     public record Cevap(
@@ -50,5 +55,31 @@ public class KonaklamaHizmetiService {
 
     public Cevap idIleGetir(Integer id) {
         return cevap(bul(id));
+    }
+
+    public record Istek(@NotNull @Positive Integer konaklamaId,
+            @NotNull @Positive Integer hizmetId, @NotNull @Positive Integer adet) {}
+
+    @Transactional
+    public Cevap ekle(Istek istek) {
+        Konaklama konaklama = konaklamaRepository.kilitliBul(istek.konaklamaId()).orElseThrow(() ->
+                new ResponseStatusException(HttpStatus.NOT_FOUND, "Konaklama bulunamadi"));
+        if (!"aktif".equals(konaklama.getDurum()) || konaklama.getGercekCikis() != null) {
+            throw new ResponseStatusException(HttpStatus.CONFLICT, "Konaklama aktif degil");
+        }
+
+        EkHizmet hizmet = ekHizmetRepository.findById(istek.hizmetId()).orElseThrow(() ->
+                new ResponseStatusException(HttpStatus.NOT_FOUND, "Hizmet bulunamadi"));
+        if (!"aktif".equals(hizmet.getDurum())) {
+            throw new ResponseStatusException(HttpStatus.CONFLICT, "Hizmet aktif degil");
+        }
+
+        KonaklamaHizmeti e = new KonaklamaHizmeti();
+        e.setKonaklama(konaklama);
+        e.setHizmet(hizmet);
+        e.setAdet(istek.adet());
+        e.setBirimFiyat(hizmet.getUcret());
+        e.setKullanimTarihi(LocalDateTime.now());
+        return cevap(repository.saveAndFlush(e));
     }
 }

@@ -24,4 +24,10 @@ public class KonaklamaHizmetiController {
     public KonaklamaHizmetiService.Cevap idIleGetir(@PathVariable Integer id) {
         return service.idIleGetir(id);
     }
+
+    @PostMapping
+    @ResponseStatus(HttpStatus.CREATED)
+    public KonaklamaHizmetiService.Cevap ekle(@Valid @RequestBody KonaklamaHizmetiService.Istek istek) {
+        return service.ekle(istek);
+    }
 }

@@ -24,4 +24,15 @@ public class TemizlikKaydiController {
     public TemizlikKaydiService.Cevap idIleGetir(@PathVariable Integer id) {
         return service.idIleGetir(id);
     }
+
+    @PostMapping
+    @ResponseStatus(HttpStatus.CREATED)
+    public TemizlikKaydiService.Cevap baslat(@Valid @RequestBody TemizlikKaydiService.Istek istek) {
+        return service.baslat(istek);
+    }
+
+    @PutMapping("/{id}/tamamla")
+    public TemizlikKaydiService.Cevap tamamla(@PathVariable Integer id) {
+        return service.tamamla(id);
+    }
 }

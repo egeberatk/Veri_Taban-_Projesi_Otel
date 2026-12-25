@@ -1,0 +1,41 @@
+<!doctype html>
+<html lang="tr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>Otel | Yönetici Paneli</title>
+    <link rel="stylesheet" href="/css/style.css">
+    <script defer src="/js/ortak.js"></script>
+    <script defer src="/js/yonetici.js"></script>
+</head>
+<body>
+<header class="topbar">
+    <a class="brand" href="/yonetici.html"><span class="brand-mark">O</span><span>Otel<small>Yönetici paneli</small></span></a>
+    <div class="account"><div class="account-info"><strong id="hesap-email"></strong><small id="hesap-rol"></small></div><button id="cikis" class="secondary">Çıkış</button></div>
+</header>
+<div class="dashboard">
+    <aside class="sidebar">
+        <nav aria-label="Yönetim bölümleri">
+            <span class="nav-caption">Genel</span>
+            <button data-bolum="raporlar" class="active">Aylık rapor</button>
+            <span class="nav-caption">Otel yönetimi</span>
+            <button data-bolum="odalar">Odalar</button>
+            <button data-bolum="oda-tipleri">Oda tipleri</button>
+            <button data-bolum="sezon-fiyatlari">Sezon fiyatları</button>
+            <button data-bolum="ek-hizmetler">Ek hizmetler</button>
+            <span class="nav-caption">Kullanıcılar</span>
+            <button data-bolum="personeller">Personel</button>
+            <button data-bolum="kullanicilar">Kullanıcı yetkileri</button>
+            <button data-bolum="islem-loglari">İşlem kayıtları</button>
+            <a href="/resepsiyon.html">Resepsiyon paneli →</a>
+        </nav>
+    </aside>
+    <main class="workspace">
+        <div class="page-heading"><div><h1 id="sayfa-baslik">Aylık rapor</h1><p id="sayfa-aciklama" class="muted">Otelin doluluk ve gelir bilgileri.</p></div></div>
+        <div id="bildirim" class="notice" role="status" hidden></div>
+        <section id="yonetim-icerik"></section>
+    </main>
+</div>
+<dialog id="modal"><h2 id="modal-baslik"></h2><div id="modal-icerik"></div></dialog>
+</body>
+</html>

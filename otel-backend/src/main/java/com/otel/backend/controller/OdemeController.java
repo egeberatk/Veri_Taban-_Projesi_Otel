@@ -24,4 +24,10 @@ public class OdemeController {
     public OdemeService.Cevap idIleGetir(@PathVariable Integer id) {
         return service.idIleGetir(id);
     }
+
+    @PostMapping
+    @ResponseStatus(HttpStatus.CREATED)
+    public OdemeService.Cevap ekle(@Valid @RequestBody OdemeService.Istek istek) {
+        return service.ekle(istek);
+    }
 }

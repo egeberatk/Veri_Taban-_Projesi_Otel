@@ -8,9 +8,6 @@ import org.springframework.http.HttpStatus;
 import org.springframework.web.server.ResponseStatusException;
 import jakarta.validation.constraints.*;
 import java.util.List;
-import java.time.LocalDate;
-import java.time.LocalDateTime;
-import java.math.BigDecimal;
 
 @Service
 @Transactional(readOnly = true)
@@ -50,5 +47,20 @@ public class MisafirService {
 
     public Cevap idIleGetir(Integer id) {
         return cevap(bul(id));
+    }
+
+    public record Istek(@NotBlank @Size(max = 45) String ad,
+            @NotBlank @Size(max = 45) String soyad, @Size(max = 20) String telefon,
+            @Email @Size(max = 100) String email) {}
+
+    @Transactional
+    public Cevap ekle(Istek istek) {
+        Misafir e = new Misafir();
+        e.setAd(istek.ad());
+        e.setSoyad(istek.soyad());
+        e.setTelefon(istek.telefon());
+        e.setEmail(istek.email() == null || istek.email().isBlank() ? null
+                : istek.email().trim().toLowerCase(java.util.Locale.ROOT));
+        return cevap(repository.saveAndFlush(e));
     }
 }

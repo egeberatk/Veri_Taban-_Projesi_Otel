@@ -42,6 +42,9 @@ public class SecurityConfig {
 
             .authorizeHttpRequests(auth -> auth
                 .dispatcherTypeMatchers(DispatcherType.ERROR).permitAll()
+                .requestMatchers(HttpMethod.GET, "/", "/index.html",
+                    "/misafir.html", "/resepsiyon.html", "/yonetici.html",
+                    "/css/**", "/js/**", "/images/**", "/favicon.ico").permitAll()
                 // Swagger
                 .requestMatchers(
                     "/swagger-ui/**",
@@ -67,12 +70,20 @@ public class SecurityConfig {
                     "/api/ek-hizmetler/**"
                 ).permitAll()
 
+                .requestMatchers(HttpMethod.GET, "/api/personeller", "/api/personeller/**")
+                    .hasAnyRole("RESEPSIYON", "YONETICI")
+                .requestMatchers("/api/raporlar/aylik").hasRole("YONETICI")
+                .requestMatchers("/api/raporlar/**").hasAnyRole("RESEPSIYON", "YONETICI")
+
                 // Yoneticiye ozel bilgiler
                 .requestMatchers(
                     "/api/kullanicilar/**",
                     "/api/personeller/**",
                     "/api/islem-loglari/**"
                 ).hasRole("YONETICI")
+
+                .requestMatchers(HttpMethod.GET, "/api/konaklamalar/benim")
+                    .hasRole("MISAFIR")
 
                 // Resepsiyon ve yonetici islemleri
                 .requestMatchers(
@@ -90,6 +101,9 @@ public class SecurityConfig {
                     "/api/sezon-fiyatlari/**",
                     "/api/ek-hizmetler/**"
                 ).hasRole("YONETICI")
+
+                .requestMatchers("/api/rezervasyonlar/benim", "/api/rezervasyonlar/benim/**")
+                    .hasRole("MISAFIR")
 
                 // Mevcut genel rezervasyon listesi
                 .requestMatchers(
